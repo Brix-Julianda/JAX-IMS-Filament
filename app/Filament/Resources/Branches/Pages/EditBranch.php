@@ -16,4 +16,31 @@ class EditBranch extends EditRecord
             DeleteAction::make(),
         ];
     }
+
+    protected function mutateFormDataBeforeFill(array $data): array
+    {
+        $data['products'] = $this->record->products->map(function ($product) {
+            return [
+                'product_id' => $product->id,
+                'stock' => $product->pivot->stock ?? 0,
+            ];
+        })->toArray();
+
+        return $data;
+    }
+
+    protected function afterSave(): void
+    {
+        $data = $this->form->getState();
+
+        $sync = [];
+
+        foreach ($data['products'] ?? [] as $item) {
+            $sync[$item['product_id']] = [
+                'stock' => $item['stock'] ?? 0,
+            ];
+        }
+
+        $this->record->products()->sync($sync);
+    }
 }

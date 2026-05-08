@@ -30,6 +30,13 @@ class UserForm
                     ->relationship('roles', 'role_name')
                     ->multiple()
                     ->preload(),
+
+                Select::make('branch_id')
+                    ->label('Branch')
+                    ->relationship('branch', 'branch_name')
+                    ->searchable()
+                    ->preload()
+                    ->required(),
             ]);
     }
 }

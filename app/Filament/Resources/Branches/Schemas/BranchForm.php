@@ -19,14 +19,22 @@ class BranchForm
                     ->unique(ignoreRecord: true),
 
                 Repeater::make('products')
-                    ->relationship()
                     ->schema([
-                        Select::make('id')
-                            ->label('Product')
+
+                        Select::make('product_id')
                             ->options(Product::pluck('product_name', 'id'))
                             ->searchable()
-                            ->required(),
-                    ]),
+                            ->required()
+                            ->distinct(),
+
+                        TextInput::make('stock')
+                            ->numeric()
+                            ->required()
+                            ->default(0)
+                            ->minValue(0),
+                    ])
+                    ->columns(2),
+
             ]);
 
     }
