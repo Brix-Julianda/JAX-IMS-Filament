@@ -22,6 +22,7 @@ class BranchForm
                     ->schema([
 
                         Select::make('product_id')
+                            ->label('Product')
                             ->options(Product::pluck('product_name', 'id'))
                             ->searchable()
                             ->required()
