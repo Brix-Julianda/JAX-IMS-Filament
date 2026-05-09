@@ -62,4 +62,9 @@ class RoleResource extends Resource
             'index' => ManageRoles::route('/'),
         ];
     }
+
+    public static function canViewAny(): bool
+    {
+        return auth()->user()?->roles->contains('role_name', 'admin');
+    }
 }

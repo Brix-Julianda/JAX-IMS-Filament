@@ -53,4 +53,10 @@ class UserResource extends Resource
             'edit' => EditUser::route('/{record}/edit'),
         ];
     }
+
+    public static function canViewAny(): bool
+    {
+
+        return auth()->user()?->roles->contains('role_name', 'admin');
+    }
 }
